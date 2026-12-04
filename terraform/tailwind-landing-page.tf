@@ -169,8 +169,11 @@ resource "aws_iam_policy" "terraform_minimal" {
 
       # --- Lambda function ---
       {
-        Effect   = "Allow"
-        Action   = "lambda:CreateFunction"
+        Effect = "Allow"
+        Action = [
+          "lambda:CreateFunction",
+          "lambda:GetFunction"
+        ]
         Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
       },
 
