@@ -10,6 +10,34 @@ resource "aws_iam_service_linked_role" "ecs" {
   aws_service_name = "ecs.amazonaws.com"
 }
 
+# Execution role for Lambda functions deployed from application repositories.
+resource "aws_iam_role" "lambda_execution" {
+  name = "lambda-execution"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+        Action = "sts:AssumeRole"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
+  role       = aws_iam_role.lambda_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+output "lambda_execution_role_arn" {
+  description = "IAM role ARN for Lambda functions deployed from application repositories."
+  value       = aws_iam_role.lambda_execution.arn
+}
+
 # Terraform-managed S3 bucket for remote state storage
 resource "aws_s3_bucket" "tfstate" {
   bucket = "tfstate-jmlomen-main"
