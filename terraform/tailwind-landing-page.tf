@@ -59,6 +59,16 @@ resource "aws_iam_policy" "terraform_minimal" {
       },
       {
         Effect   = "Allow"
+        Action   = "iam:PassRole"
+        Resource = "arn:aws:iam::715831355634:role/lambda-execution"
+        Condition = {
+          StringEquals = {
+            "iam:PassedToService" = "lambda.amazonaws.com"
+          }
+        }
+      },
+      {
+        Effect   = "Allow"
         Action   = "iam:CreateServiceLinkedRole"
         Resource = "arn:aws:iam::715831355634:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing"
         Condition = {
@@ -155,6 +165,13 @@ resource "aws_iam_policy" "terraform_minimal" {
           "ecs:ListTagsForResource"
         ]
         Resource = "arn:aws:ecs:ap-southeast-2:715831355634:service/simple-next/simple-next"
+      },
+
+      # --- Lambda function ---
+      {
+        Effect   = "Allow"
+        Action   = "lambda:CreateFunction"
+        Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
       },
 
       # --- CloudWatch log group ---
