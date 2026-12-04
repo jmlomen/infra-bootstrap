@@ -169,6 +169,16 @@ resource "aws_iam_policy" "terraform_minimal" {
         Resource = "arn:aws:logs:ap-southeast-2:715831355634:log-group:/ecs/simple-next"
       },
       {
+        Effect = "Allow"
+        Action = [
+          "logs:CreateLogGroup",
+          "logs:DeleteLogGroup",
+          "logs:ListTagsForResource",
+          "logs:PutRetentionPolicy"
+        ]
+        Resource = "arn:aws:logs:ap-southeast-2:715831355634:log-group:/aws/lambda/tailwind-python-api"
+      },
+      {
         Effect   = "Allow"
         Action   = "logs:DescribeLogGroups"
         Resource = "*"
