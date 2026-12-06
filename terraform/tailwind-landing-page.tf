@@ -173,7 +173,8 @@ resource "aws_iam_policy" "terraform_minimal" {
         Action = [
           "lambda:CreateFunction",
           "lambda:GetFunction",
-          "lambda:ListVersionsByFunction"
+          "lambda:ListVersionsByFunction",
+          "lambda:GetFunctionCodeSigningConfig"
         ]
         Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
       },
