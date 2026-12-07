@@ -178,6 +178,7 @@ resource "aws_iam_policy" "terraform_minimal" {
       {
         Effect = "Allow"
         Action = [
+          "apigateway:POST",
           "apigateway:GET",
           "apigateway:DELETE"
         ]
@@ -194,6 +195,7 @@ resource "aws_iam_policy" "terraform_minimal" {
           "lambda:GetFunctionCodeSigningConfig",
           "lambda:UpdateFunctionCode",
           "lambda:UpdateFunctionConfiguration",
+          "lambda:AddPermission",
           "lambda:DeleteFunction"
         ]
         Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
