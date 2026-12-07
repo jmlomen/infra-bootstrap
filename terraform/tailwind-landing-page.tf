@@ -176,8 +176,11 @@ resource "aws_iam_policy" "terraform_minimal" {
         Resource = "arn:aws:apigateway:ap-southeast-2::/apis"
       },
       {
-        Effect   = "Allow"
-        Action   = "apigateway:GET"
+        Effect = "Allow"
+        Action = [
+          "apigateway:GET",
+          "apigateway:DELETE"
+        ]
         Resource = "arn:aws:apigateway:ap-southeast-2::/apis/*"
       },
 
