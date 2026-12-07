@@ -167,6 +167,15 @@ resource "aws_iam_policy" "terraform_minimal" {
         Resource = "arn:aws:ecs:ap-southeast-2:715831355634:service/simple-next/simple-next"
       },
 
+      # --- API Gateway ---
+      {
+        Effect = "Allow"
+        Action = [
+          "apigateway:POST"
+        ]
+        Resource = "arn:aws:apigateway:ap-southeast-2::/apis"
+      },
+
       # --- Lambda function ---
       {
         Effect = "Allow"
@@ -176,6 +185,7 @@ resource "aws_iam_policy" "terraform_minimal" {
           "lambda:ListVersionsByFunction",
           "lambda:GetFunctionCodeSigningConfig",
           "lambda:UpdateFunctionCode",
+          "lambda:UpdateFunctionConfiguration",
           "lambda:DeleteFunction"
         ]
         Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
