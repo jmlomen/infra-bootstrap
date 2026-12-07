@@ -191,6 +191,7 @@ resource "aws_iam_policy" "terraform_minimal" {
         Action = [
           "lambda:CreateFunction",
           "lambda:GetFunction",
+          "lambda:GetPolicy",
           "lambda:ListVersionsByFunction",
           "lambda:GetFunctionCodeSigningConfig",
           "lambda:UpdateFunctionCode",
