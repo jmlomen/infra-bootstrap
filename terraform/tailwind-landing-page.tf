@@ -175,6 +175,11 @@ resource "aws_iam_policy" "terraform_minimal" {
         ]
         Resource = "arn:aws:apigateway:ap-southeast-2::/apis"
       },
+      {
+        Effect   = "Allow"
+        Action   = "apigateway:GET"
+        Resource = "arn:aws:apigateway:ap-southeast-2::/apis/*"
+      },
 
       # --- Lambda function ---
       {
