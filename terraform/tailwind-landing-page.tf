@@ -188,7 +188,10 @@ resource "aws_iam_policy" "terraform_minimal" {
       # --- Glue Data Catalog ---
       {
         Effect = "Allow"
-        Action = "glue:CreateDatabase"
+        Action = [
+          "glue:CreateDatabase",
+          "glue:GetDatabase"
+        ]
         Resource = [
           "arn:aws:glue:ap-southeast-2:715831355634:catalog",
           "arn:aws:glue:ap-southeast-2:715831355634:database/skinkandy_analytics"
@@ -200,6 +203,7 @@ resource "aws_iam_policy" "terraform_minimal" {
         Effect = "Allow"
         Action = [
           "athena:CreateWorkGroup",
+          "athena:DeleteWorkGroup",
           "athena:GetWorkGroup",
           "athena:ListTagsForResource"
         ]
