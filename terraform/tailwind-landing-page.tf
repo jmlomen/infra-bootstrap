@@ -187,15 +187,21 @@ resource "aws_iam_policy" "terraform_minimal" {
 
       # --- Glue Data Catalog ---
       {
-        Effect   = "Allow"
-        Action   = "glue:CreateDatabase"
-        Resource = "arn:aws:glue:ap-southeast-2:715831355634:catalog"
+        Effect = "Allow"
+        Action = "glue:CreateDatabase"
+        Resource = [
+          "arn:aws:glue:ap-southeast-2:715831355634:catalog",
+          "arn:aws:glue:ap-southeast-2:715831355634:database/skinkandy_analytics"
+        ]
       },
 
       # --- Athena workgroup ---
       {
-        Effect   = "Allow"
-        Action   = "athena:CreateWorkGroup"
+        Effect = "Allow"
+        Action = [
+          "athena:CreateWorkGroup",
+          "athena:GetWorkGroup"
+        ]
         Resource = "arn:aws:athena:ap-southeast-2:715831355634:workgroup/skinkandy-analytics"
       },
 
@@ -214,7 +220,10 @@ resource "aws_iam_policy" "terraform_minimal" {
           "lambda:RemovePermission",
           "lambda:DeleteFunction"
         ]
-        Resource = "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api"
+        Resource = [
+          "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-python-api",
+          "arn:aws:lambda:ap-southeast-2:715831355634:function:tailwind-skinkandy-gold-transform"
+        ]
       },
 
       # --- CloudWatch log group ---
