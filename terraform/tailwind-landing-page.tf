@@ -198,7 +198,8 @@ resource "aws_iam_policy" "terraform_minimal" {
         ]
         Resource = [
           "arn:aws:glue:ap-southeast-2:715831355634:catalog",
-          "arn:aws:glue:ap-southeast-2:715831355634:database/skinkandy_analytics"
+          "arn:aws:glue:ap-southeast-2:715831355634:database/skinkandy_analytics",
+          "arn:aws:glue:ap-southeast-2:715831355634:table/skinkandy_analytics/gold_events"
         ]
       },
       {
@@ -209,7 +210,6 @@ resource "aws_iam_policy" "terraform_minimal" {
           "arn:aws:glue:ap-southeast-2:715831355634:userDefinedFunction/skinkandy_analytics/*"
         ]
       },
-
       # --- Athena workgroup ---
       {
         Effect = "Allow"
