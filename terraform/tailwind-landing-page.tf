@@ -185,6 +185,20 @@ resource "aws_iam_policy" "terraform_minimal" {
         Resource = "arn:aws:apigateway:ap-southeast-2::/apis/*"
       },
 
+      # --- Glue Data Catalog ---
+      {
+        Effect   = "Allow"
+        Action   = "glue:CreateDatabase"
+        Resource = "arn:aws:glue:ap-southeast-2:715831355634:catalog"
+      },
+
+      # --- Athena workgroup ---
+      {
+        Effect   = "Allow"
+        Action   = "athena:CreateWorkGroup"
+        Resource = "arn:aws:athena:ap-southeast-2:715831355634:workgroup/skinkandy-analytics"
+      },
+
       # --- Lambda function ---
       {
         Effect = "Allow"
@@ -222,7 +236,10 @@ resource "aws_iam_policy" "terraform_minimal" {
           "logs:ListTagsForResource",
           "logs:PutRetentionPolicy"
         ]
-        Resource = "arn:aws:logs:ap-southeast-2:715831355634:log-group:/aws/lambda/tailwind-python-api"
+        Resource = [
+          "arn:aws:logs:ap-southeast-2:715831355634:log-group:/aws/lambda/tailwind-python-api",
+          "arn:aws:logs:ap-southeast-2:715831355634:log-group:/aws/lambda/tailwind-skinkandy-gold-transform"
+        ]
       },
       {
         Effect   = "Allow"
