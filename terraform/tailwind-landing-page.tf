@@ -200,7 +200,8 @@ resource "aws_iam_policy" "terraform_minimal" {
         Effect = "Allow"
         Action = [
           "athena:CreateWorkGroup",
-          "athena:GetWorkGroup"
+          "athena:GetWorkGroup",
+          "athena:ListTagsForResource"
         ]
         Resource = "arn:aws:athena:ap-southeast-2:715831355634:workgroup/skinkandy-analytics"
       },
