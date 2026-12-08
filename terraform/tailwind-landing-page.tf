@@ -190,7 +190,9 @@ resource "aws_iam_policy" "terraform_minimal" {
         Effect = "Allow"
         Action = [
           "glue:CreateDatabase",
+          "glue:CreateTable",
           "glue:DeleteDatabase",
+          "glue:DeleteTable",
           "glue:GetDatabase",
           "glue:GetTags"
         ]
