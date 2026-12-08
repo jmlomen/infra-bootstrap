@@ -252,6 +252,7 @@ resource "aws_iam_policy" "glue_catalog" {
           "glue:DeleteDatabase",
           "glue:DeleteTable",
           "glue:GetDatabase",
+          "glue:GetTable",
           "glue:GetTags"
         ]
         Resource = [
