@@ -200,9 +200,12 @@ resource "aws_iam_policy" "terraform_minimal" {
         ]
       },
       {
-        Effect   = "Allow"
-        Action   = "glue:DeleteDatabase"
-        Resource = "arn:aws:glue:ap-southeast-2:715831355634:table/skinkandy_analytics/*"
+        Effect = "Allow"
+        Action = "glue:DeleteDatabase"
+        Resource = [
+          "arn:aws:glue:ap-southeast-2:715831355634:table/skinkandy_analytics/*",
+          "arn:aws:glue:ap-southeast-2:715831355634:userDefinedFunction/skinkandy_analytics/*"
+        ]
       },
 
       # --- Athena workgroup ---
