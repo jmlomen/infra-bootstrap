@@ -190,7 +190,8 @@ resource "aws_iam_policy" "terraform_minimal" {
         Effect = "Allow"
         Action = [
           "glue:CreateDatabase",
-          "glue:GetDatabase"
+          "glue:GetDatabase",
+          "glue:GetTags"
         ]
         Resource = [
           "arn:aws:glue:ap-southeast-2:715831355634:catalog",
